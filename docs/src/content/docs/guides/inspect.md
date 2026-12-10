@@ -101,6 +101,9 @@ Application: helm-installation
 | `--rendered`        | The artifacts in `.myks/` left by the last render: `vendir.yaml`, merged Helm values files, step outputs.                          |
 | `-o, --output json` | Machine-readable output.                                                                                                           |
 
+In KCL mode, `--provenance` and `--redundant` inspect only Helm and ytt-pkg
+values files.
+
 ### Where does a value come from?
 
 ```console
