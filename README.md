@@ -132,7 +132,7 @@ Create a project and render it:
 mkdir my-gitops && cd my-gitops
 git init && git commit --allow-empty -m 'Initial commit'
 myks init     # scaffolds two environments, dev and prod, with a demo app
-myks render   # downloads the charts and renders every manifest
+myks render ALL  # downloads the charts and renders every manifest
 find rendered -type f
 ```
 
