@@ -98,10 +98,11 @@ Application: helm-installation
 | `--provenance`      | For every final data value, the file that sets it; for every Helm (and ytt-pkg) values key, the values file that sets it.          |
 | `--provenance=all`  | Like `--provenance`, and also lists the values that come from the built-in myks defaults (text output; JSON always contains them). |
 | `--redundant`       | Values that a file sets to exactly what it already inherits. Exits non-zero when it finds any.                                     |
-
-In KCL mode, both flags inspect only Helm and ytt-pkg values files.
 | `--rendered`        | The artifacts in `.myks/` left by the last render: `vendir.yaml`, merged Helm values files, step outputs.                          |
 | `-o, --output json` | Machine-readable output.                                                                                                           |
+
+In KCL mode, `--provenance` and `--redundant` inspect only Helm and ytt-pkg
+values files.
 
 ### Where does a value come from?
 
