@@ -32,7 +32,7 @@ features:
   - title: Argo CD built in
     body: Generates an Application per application, plus an AppProject and a cluster Secret per environment.
   - title: Know where each value comes from
-    body: "`myks inspect apps --provenance` names the file that sets every final value; `--redundant` reports overrides that change nothing."
+    body: "`myks inspect apps --provenance` names the files that set values, and `--redundant` reports overrides that change nothing. In KCL mode, both flags cover only Helm and ytt-pkg values files."
 flow:
   highlight: myks
   art: ./src/assets/flow.svg
