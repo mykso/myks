@@ -94,8 +94,9 @@ flowchart LR
   and rewrites registries, for mirrors and air-gapped clusters
   ([details](https://myks.dev/guides/kbld/)).
 - **Know where each value comes from.** `myks inspect apps --provenance` names
-  the file that sets every final value, and `--redundant` reports overrides that
-  change nothing ([details](https://myks.dev/guides/inspect/)).
+  the files that set values, and `--redundant` reports overrides that change
+  nothing. In KCL mode, both flags cover only Helm and ytt-pkg values files
+  ([details](https://myks.dev/guides/inspect/)).
 - **Extensible.** Any executable named `myks-*` becomes a subcommand that runs
   per application, for deploying with kapp or validating with kubeconform
   ([details](https://myks.dev/guides/plugins/)).
