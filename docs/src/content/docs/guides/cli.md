@@ -24,6 +24,17 @@ environments and applications, and every global flag. Run
 
 `myks --version` prints the version, commit and build date.
 
+### Embedded tool help
+
+The embedded tools have their own options and subcommands. Use
+`myks ytt --help`, `myks vendir --help`, or `myks kbld --help` for the
+tool's help, or open its CLI reference:
+
+- [ytt](../../reference/cli/myks-ytt/)
+- [vendir](../../reference/cli/myks-vendir/)
+- [kbld](../../reference/cli/myks-kbld/)
+
+
 ## Selecting environments and applications
 
 `render`, `inspect apps` and plugin commands take up to two positional
