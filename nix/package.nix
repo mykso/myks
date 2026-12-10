@@ -21,7 +21,7 @@ pkgs.buildGoModule {
     root = ./..;
     fileset = sourceFiles;
   };
-  vendorHash = "sha256-kpjAAwhPmdxwmZlbU+z9Y/DGjkdQFITjwqfB4F0C1mI=";
+  vendorHash = "sha256-JnQo9JaGO1B1hVeRRyKeFIYZrloMD7647fgup540XZM=";
   version = version;
 
   env.CGO_ENABLED = 0;
