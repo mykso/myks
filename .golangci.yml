@@ -2,7 +2,14 @@ version: '2'
 
 formatters:
   enable:
+    - gci
     - gofumpt
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - localmodule
 
 linters:
   default: standard

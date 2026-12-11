@@ -11,7 +11,7 @@ enabled = true
 release_mode      = "release-please"
 deploys_from_main = false
 # go test -race plus internal/integration render the example projects through the whole
-# vendir/helm/ytt/kbld pipeline, and golangci-lint runs at the version pinned in .mise.toml.
+# vendir/helm/ytt/kbld pipeline, and golangci-lint runs at the version in flake.lock's nixpkgs.
 # Not covered on pull requests: actions used only by flow-main.yml, flow-kcl-package.yml and
 # check-links*.yaml, and the KCL_CLI_VERSION pin. Those break at release time, never before a
 # human merges the release PR.

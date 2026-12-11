@@ -7,9 +7,10 @@ import (
 	"strings"
 	"testing"
 
+	yaml "gopkg.in/yaml.v3"
+
 	"github.com/mykso/myks/cmd"
 	"github.com/mykso/myks/internal/myks"
-	yaml "gopkg.in/yaml.v3"
 )
 
 // TestKclGate is the byte-identical migration gate (config-layer redesign, roadmap step 3):
