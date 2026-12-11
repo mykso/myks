@@ -27,11 +27,18 @@ jobs:
             go.sum
             .golangci.yml
 
-      - name: Install mise
-        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # The same golangci-lint as the dev shell: nixpkgs pinned by flake.lock.
+      - name: Install golangci-lint
+        run: |
+          out=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#golangci-lint)
+          echo "$out/bin" >>"$GITHUB_PATH"
 
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          # The version is pinned in .mise.toml.
           install-mode: none
