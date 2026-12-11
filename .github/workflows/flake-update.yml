@@ -1,0 +1,42 @@
+# Weekly `nix flake update` opened as a PR, with a package diff of what the update really changes.
+# Renovate does not touch flake.lock, so this PR is how nixpkgs updates reach the dev shell and the
+# golangci-lint that CI runs. Auto-merge relies on main's required checks: a bump that breaks lint
+# or tests stays open.
+#
+# The token comes from octo-sts (policy `flake-update` in mykso/.github, which admits only this
+# file name on main), not GITHUB_TOKEN: a GITHUB_TOKEN-created PR fires no `pull_request` events,
+# so CI would not run on it. If the exchange fails the PR is still opened with GITHUB_TOKEN, and
+# the action says so in the PR body.
+#
+# Nothing is pushed to a binary cache.
+
+name: Update flake.lock
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  pr:
+    name: Open flake.lock update PR
+    permissions:
+      id-token: write
+      # GITHUB_TOKEN fallback only; the octo-sts token carries its own permissions.
+      contents: write
+      pull-requests: write
+    uses: zebradil/nix-ci/.github/workflows/update-pr.yaml@7c1c56f251dceddbed3bd7c1386386d805869f75 # v6.2.0
+    with:
+      runs-on: ubuntu-latest
+      octo-sts-domain: sts.zebradil.dev
+      auto-merge: true
+      diff-targets: |
+        packages.x86_64-linux.default
+        devShells.x86_64-linux.default
