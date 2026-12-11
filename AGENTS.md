@@ -91,7 +91,8 @@ Test fixtures are in `testData/`. Integration test fixtures are in
   `vendorHash` and the CLI reference pages and commits them
 - **Release**: release-please + goreleaser (multi-platform binaries, Docker,
   packages)
-- golangci-lint in CI is the one from `flake.lock`'s nixpkgs, as in the dev shell
+- golangci-lint in CI is the one from `flake.lock`'s nixpkgs, as in the dev shell;
+  `flake-update.yml` opens a weekly `flake.lock` update PR (zebradil/nix-ci)
 
 ## Common Pitfalls
 
