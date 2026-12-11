@@ -9,25 +9,15 @@ resolving images, and generating ArgoCD resources.
 
 ## Quick Reference
 
+The Nix flake's dev shell (`nix develop`, or direnv) provides Go, golangci-lint,
+helm, goreleaser and Node, and puts `bin/` on `PATH`.
+
 ```bash
-# Build
-task go:build                    # Build with goreleaser (recommended)
-mkdir -p bin && goreleaser build --snapshot --clean --single-target --output bin/myks
-
-# Test (builds binary first, needs it on PATH)
-task go:test                     # Build + test with race detector
-go test -failfast -race ./...    # Direct (ensure bin/ is on PATH)
-
-# Lint
-task go:lint                     # All linters in parallel
-golangci-lint run                # Just golangci-lint
-go vet ./...                     # Just go vet
-gosec -exclude=G304 ./...        # Security scan (G304 excluded: false positive)
-
-# Format
-task go:fmt                      # goimports-reviser + gofumpt
-goimports-reviser -rm-unused -set-alias -format ./...
-gofumpt -w .
+go build -o bin/myks .           # Build
+go test -failfast -race ./...    # Test (needs bin/myks on PATH: build first)
+golangci-lint run                # Lint (includes go vet and gosec)
+golangci-lint fmt                # Format (gofumpt, gci import order)
+(cd docs && npm run refgen)      # Regenerate the CLI reference pages
 ```
 
 ## Project Structure
@@ -53,8 +43,8 @@ resolution → ArgoCD generation
 
 ## Code Conventions
 
-- **Formatting**: `gofumpt` (stricter than gofmt)
-- **Linting**: `golangci-lint`, `go vet`, `gosec`
+- **Formatting**: `golangci-lint fmt` (gofumpt, gci)
+- **Linting**: `golangci-lint` (config in `.golangci.yml`)
 - **Logging**: `zerolog` with structured fields. Use appropriate levels
   (trace/debug/info/warn/error)
 - **Errors**: Always check and propagate. Wrap with context via `fmt.Errorf`
@@ -63,7 +53,8 @@ resolution → ArgoCD generation
 - **Testing**: Table-driven tests with `testify`. Tests live alongside source as
   `*_test.go`
 - **Struct defaults**: Use `creasty/defaults` tags
-- **Commit messages**: Conventional Commits (enforced by commitlint)
+- **Pull request titles**: Conventional Commits, checked by CI; pull requests
+  are squash-merged, so the title becomes the commit message
 - **Pull request descriptions**: `feat`, `fix` and `perf` pull requests carry a
   `## Release note` section, written as in `.github/pull_request_template.md`.
   CI checks it, and the release highlights are assembled from these sections
@@ -71,11 +62,10 @@ resolution → ArgoCD generation
 
 ## Testing
 
-Tests require the built binary on PATH (task go:test handles this
-automatically):
+Tests require the built binary on PATH (the dev shell adds `bin/`):
 
 ```bash
-export PATH="$PWD/bin:$PATH"
+go build -o bin/myks .
 go test -failfast -race ./...
 go test -race ./internal/myks -run TestSpecificTest
 ```
@@ -97,10 +87,11 @@ Test fixtures are in `testData/`. Integration test fixtures are in
 
 ## CI/CD
 
-- **PR**: lint + test + nix update (GitHub Actions)
+- **PR**: lint + test + Docker build; an autofix job refreshes the flake's
+  `vendorHash` and the CLI reference pages and commits them
 - **Release**: release-please + goreleaser (multi-platform binaries, Docker,
   packages)
-- Git hooks via `lefthook` (pre-commit: vet/fmt/lint, commit-msg: commitlint)
+- golangci-lint in CI is the one from `flake.lock`'s nixpkgs, as in the dev shell
 
 ## Common Pitfalls
 
@@ -127,4 +118,4 @@ Default five-role vocabulary, label string equals role name. See `docs/agents/tr
 
 ### Domain docs
 
-Single-context: root `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md`.
+Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.

@@ -2,7 +2,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "astro build"
+    "build": "astro build",
+    "refgen": "go build -o ../bin/myks .. && help2md --bin ../bin/myks --out src/content/docs/reference/cli"
   },
   "dependencies": {
     "@zebradil/docs-kit": "0.12.0"

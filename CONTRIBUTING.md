@@ -7,41 +7,24 @@ agree on the approach before you write the code.
 
 ## Development environment
 
-The Nix flake provides every tool:
+The Nix flake provides every tool and puts `bin/` on `PATH`:
 
 ```shell
 nix develop
 ```
 
-Without Nix, install:
-
-- [Go](https://go.dev/) (the version in `go.mod`);
-- [Helm](https://helm.sh/), for the tests that render charts;
-- [goreleaser](https://goreleaser.com/), for `task go:build`;
-- optionally [task](https://taskfile.dev/),
-  [lefthook](https://github.com/evilmartians/lefthook),
-  [gofumpt](https://github.com/mvdan/gofumpt),
-  [goimports-reviser](https://github.com/incu6us/goimports-reviser),
-  [golangci-lint](https://golangci-lint.run/) and
-  [commitlint](https://commitlint.js.org/).
-
-Run `lefthook install` once to enable the Git hooks: `go vet`, `gofumpt` and
-`golangci-lint` before a commit, commitlint on the message.
+Without Nix, install [Go](https://go.dev/) (the version in `go.mod`),
+[Helm](https://helm.sh/) for the tests that render charts, and
+[golangci-lint](https://golangci-lint.run/) for linting and formatting;
+[Node.js](https://nodejs.org/) only to regenerate the CLI reference.
 
 ## Build, test, lint
 
 ```shell
-task go:build   # bin/myks, built with goreleaser
-task go:test    # builds, then runs go test -race with bin/ on PATH
-task go:lint    # golangci-lint
-task go:fmt     # goimports-reviser and gofumpt
-```
-
-Without task:
-
-```shell
 go build -o bin/myks .
 PATH="$PWD/bin:$PATH" go test -failfast -race ./...
+golangci-lint run   # lint
+golangci-lint fmt   # format: gofumpt and import order
 ```
 
 The tests call the `myks` binary for the embedded tools, so it must be on
@@ -64,9 +47,8 @@ output. Do not edit them by hand; re-render them when a change is intended.
 - CI runs lint and tests on every pull request; both must pass.
 - Update the documentation in [`docs/src/content/docs/`](docs/src/content/docs/)
   together with the behavior it describes. Pages under `reference/cli/` are
-  generated: rebuild myks and run
-  `npx help2md --bin ../bin/myks --out src/content/docs/reference/cli` from
-  `docs/` after changing a command's help.
+  generated: run `npm run refgen` in `docs/` after changing a command's
+  help.
 
 ## Releases
 
