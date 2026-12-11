@@ -6,6 +6,6 @@
     "refgen": "go build -o ../bin/myks .. && help2md --bin ../bin/myks --out src/content/docs/reference/cli"
   },
   "dependencies": {
-    "@zebradil/docs-kit": "0.14.0"
+    "@zebradil/docs-kit": "0.15.0"
   }
 }

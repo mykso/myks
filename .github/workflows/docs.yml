@@ -5,4 +5,4 @@ on:
 permissions: { contents: read, pages: write, id-token: write }
 jobs:
   docs:
-    uses: Zebradil/docs-kit/.github/workflows/docs.yml@87bcec93fa703bad272b8108e39d9d3ec657aaff # v0.14.0
+    uses: Zebradil/docs-kit/.github/workflows/docs.yml@55e6f98751b29137c4377d61061ca6113bf0f5e3 # v0.15.0
