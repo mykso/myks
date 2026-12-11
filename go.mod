@@ -1,6 +1,8 @@
 module github.com/mykso/myks
 
-go 1.26.5
+go 1.27.0
+
+toolchain go1.27.5
 
 require (
 	carvel.dev/kbld v0.49.2
