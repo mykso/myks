@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.17.2](https://github.com/mykso/myks/compare/v5.17.1...v5.17.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update docs-kit to v0.15.0 ([#1048](https://github.com/mykso/myks/issues/1048)) ([f641645](https://github.com/mykso/myks/commit/f6416458a54f7b277b447c7ae24500b93f79da34))
+* **deps:** update module github.com/alecthomas/chroma/v2 to v3 ([#1034](https://github.com/mykso/myks/issues/1034)) ([576d4e4](https://github.com/mykso/myks/commit/576d4e41c1ddc6c97e2e498f555c1d2fa83d48fe))
+* **deps:** update module golang.org/x/term to v0.48.0 ([#1018](https://github.com/mykso/myks/issues/1018)) ([ccc8bec](https://github.com/mykso/myks/commit/ccc8bec38f3c638951b90d69772d560d9bee8212))
+* **deps:** update module kcl-lang.io/kcl-go to v0.13.3 ([#1042](https://github.com/mykso/myks/issues/1042)) ([083232f](https://github.com/mykso/myks/commit/083232f068f3cb384c2d99b8e86af2afe4e2a08e))
+
 ## [5.17.1](https://github.com/mykso/myks/compare/v5.17.0...v5.17.1) (2026-11-13)
 
 
