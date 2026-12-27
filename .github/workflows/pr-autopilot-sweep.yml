@@ -1,4 +1,4 @@
-# Scheduled and manual sweeps of Renovate pull requests against .github/pr-autopilot.toml.
+# Scheduled and manual sweeps of bot pull requests against .github/pr-autopilot.toml.
 # The token comes from octo-sts at sts.zebradil.dev (trust policy in mykso/.github), so the
 # repository carries no secret; see pr-autopilot docs/manual.md, "octo-sts".
 name: pr-autopilot sweep
