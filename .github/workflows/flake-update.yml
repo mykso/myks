@@ -32,7 +32,7 @@ jobs:
       # GITHUB_TOKEN fallback only; the octo-sts token carries its own permissions.
       contents: write
       pull-requests: write
-    uses: zebradil/nix-ci/.github/workflows/update-pr.yaml@a980f21c01f6e5e0b7d11f33322c82ccc2663a6b # v6.3.0
+    uses: zebradil/nix-ci/.github/workflows/update-pr.yaml@9308528e3ecd1ee4a91d9cafaa8706b9be73e519 # v6.5.1
     with:
       runs-on: ubuntu-latest
       octo-sts-domain: sts.zebradil.dev
