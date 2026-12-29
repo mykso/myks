@@ -56,13 +56,12 @@
       // Same gate as the gomod group, so both deps become eligible at once
       minimumReleaseAge: "7 days",
     },
-    // Group PRs for GitHub Action updates into a single PR
     {
-      description: "Group GitHub Action updates into a single PR",
+      description: "The dependency bot of Zebradil/pult updates the actions. docs-kit stays here: its npm package has to move with it",
       matchManagers: ["github-actions"],
-      groupName: "github actions",
-      groupSlug: "github-actions",
-      addLabels: ["github-actions", "dependencies"],
+      matchDepTypes: ["action", "workflow"],
+      matchPackageNames: ["!Zebradil/docs-kit"],
+      enabled: false,
     },
     // docs/package.json and .github/workflows/docs.yml pin the same docs-kit tag: the workflow
     // runs the help2md the package installs. Last, so it wins over other groups.
