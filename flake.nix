@@ -35,7 +35,7 @@
               ./main.go
             ];
           };
-          vendorHash = "sha256-wQlUpRvvEZyX6JiyK4erlpM3mD0vMssNKaGBP0JkTmY=";
+          vendorHash = "sha256-Phx8/6Re6g5lxsi0O7DOBI8fOgAWK5RuGYOYrCLqB+k=";
 
           env.CGO_ENABLED = 0;
           # The tests need helm and the myks binary on PATH; CI runs them.
